@@ -62,6 +62,10 @@ public class SymbolGlyph {
         return pixels.stream().flatMap(List::stream).toList();
     }
 
+    public int size(){
+        return getHeight()*getWidth();
+    }
+
     @Override
     public String toString() {
         return pixels.stream()

@@ -8,6 +8,8 @@ public class ByteGlyphMapper {
 
     public static void map(byte[] values, SymbolGlyph glyph){
 
+        if(glyph.getHeight() == 0 || glyph.getWidth() == 0) return;
+
         int calculatedWidth = values.length/glyph.getHeight();
 
         if(calculatedWidth != glyph.getWidth())

@@ -1,0 +1,72 @@
+package aliensarray.fo.aaf;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.IntFunction;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+/**
+ * Pixel data representation for glyph
+ * @author lucii7vel
+ */
+public class SymbolGlyph {
+    private final List<List<Byte>> pixels;
+
+    public SymbolGlyph(SymbolDescription symbolDescription) {
+
+        pixels = initializedList(
+                ArrayList::new,
+                () -> initializedList(ArrayList::new, () -> (byte)0, symbolDescription.getWidth()),
+                symbolDescription.getHeight()
+        );
+
+    }
+
+    public int getWidth(){
+        if(pixels.isEmpty()) return 0;
+        return pixels.get(0).size();
+    }
+
+    public void setWidth(int width){
+        int dif = width - getWidth();
+        if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.forEach(row -> row.remove(row.size() - 1)));
+        else if(dif > 0) IntStream.range(0, dif).boxed().forEach(i -> pixels.forEach(row -> row.add((byte)0)));
+    }
+
+    public int getHeight(){
+        if(pixels.isEmpty()) return 0;
+        return pixels.size();
+    }
+
+    public void setHeight(int height){
+        int dif = height - getHeight();
+        if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.remove(pixels.size() - 1));
+        else if(dif > 0) IntStream.range(0, dif).boxed()
+                .forEach(i -> pixels.add(0, initializedList(ArrayList::new, () -> (byte)0, getWidth())));
+    }
+
+    private static <T>List<T> initializedList(IntFunction<List<T>> listFactory, Supplier<T> initValue, int size){
+        List<T> list = listFactory.apply(size);
+        IntStream.range(0, size).boxed().forEach(i -> list.add(initValue.get()));
+        return list;
+    }
+
+    public void setValue(int row, int column, byte value){
+        if(row > getHeight() || column > getWidth()) throw new IllegalArgumentException();
+        pixels.get(row).set(column, value);
+    }
+
+    public List<Byte> getBytes(){
+        return pixels.stream().flatMap(List::stream).toList();
+    }
+
+    @Override
+    public String toString() {
+        return pixels.stream()
+                .map(row -> row.stream().map(String::valueOf).collect(Collectors.joining(" ")))
+                .collect(Collectors.joining("\n"));
+    }
+
+}

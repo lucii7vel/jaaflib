@@ -15,4 +15,13 @@ class AafShortTest {
 
     }
 
+    @Test
+    void toByteConvertTest(){
+
+        assertArrayEquals(new byte[]{0, 9}, AafShort.getBytes((short)9));
+        assertArrayEquals(new byte[]{0, -104}, AafShort.getBytes((short)152));
+        assertArrayEquals(new byte[]{1, 0}, AafShort.getBytes((short)256));
+
+    }
+
 }

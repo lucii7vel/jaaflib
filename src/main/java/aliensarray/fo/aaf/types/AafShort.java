@@ -1,7 +1,6 @@
 package aliensarray.fo.aaf.types;
 
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 
 /**
  * Util for creating short from AAF 2-byte value
@@ -24,6 +23,20 @@ public class AafShort {
         ByteBuffer buffer = ByteBuffer.wrap(src, start, 2);
 
         return buffer.getShort();
+
+    }
+
+    /**
+     * Get byte[] array from short
+     * @param value short value
+     * @return byte[] representation of short value
+     */
+    public static byte[] getBytes(short value){
+
+        byte[] result = new byte[2];
+        result[0] = (byte)((value >> 8) & 0xFF);
+        result[1] = (byte)(value & 0xFF);
+        return result;
 
     }
 

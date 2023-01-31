@@ -1,5 +1,8 @@
 package aliensarray.fo.aaf;
 
+import aliensarray.fo.aaf.types.AafShort;
+import org.apache.commons.lang3.ArrayUtils;
+
 /**
  * AAF font format header
  */
@@ -62,6 +65,18 @@ public class AafHeader {
 
     public void setVerticalGap(short verticalGap) {
         this.verticalGap = verticalGap;
+    }
+
+    public byte[] getBytes(){
+
+        byte[] result;
+        result = ArrayUtils.addAll(new byte[0], AafFile.getSignature());
+        result = ArrayUtils.addAll(result, AafShort.getBytes(getMaxHeight()));
+        result = ArrayUtils.addAll(result, AafShort.getBytes(getHorizontalGap()));
+        result = ArrayUtils.addAll(result, AafShort.getBytes(getSpaceWidth()));
+        result = ArrayUtils.addAll(result, AafShort.getBytes(getVerticalGap()));
+        return result;
+
     }
 
 }

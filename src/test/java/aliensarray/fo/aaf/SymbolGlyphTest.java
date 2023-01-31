@@ -70,7 +70,7 @@ class SymbolGlyphTest {
                     int column = random.nextInt(glyph.getWidth());
                     byte value = (byte)random.nextInt(9);
                     assertDoesNotThrow(() -> glyph.setValue(row, column, value));
-                    assertEquals(value, glyph.getBytes().get(row * glyph.getWidth() + column));
+                    assertEquals(value, glyph.getBytes()[row * glyph.getWidth() + column]);
                 });
 
         System.out.println(glyph);

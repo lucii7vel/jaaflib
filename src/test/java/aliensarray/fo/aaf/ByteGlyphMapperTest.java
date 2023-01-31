@@ -17,7 +17,7 @@ class ByteGlyphMapperTest {
         assertDoesNotThrow(() -> ByteGlyphMapper.map(testArray, glyph));
 
         IntStream.range(0, testArray.length).boxed()
-                .forEach(i -> assertEquals(testArray[i], glyph.getBytes().get(i)));
+                .forEach(i -> assertEquals(testArray[i], glyph.getBytes()[i]));
 
     }
 

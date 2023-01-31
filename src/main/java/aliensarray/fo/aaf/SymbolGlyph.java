@@ -1,5 +1,7 @@
 package aliensarray.fo.aaf;
 
+import org.apache.commons.lang3.ArrayUtils;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntFunction;
@@ -58,8 +60,8 @@ public class SymbolGlyph {
         pixels.get(row).set(column, value);
     }
 
-    public List<Byte> getBytes(){
-        return pixels.stream().flatMap(List::stream).toList();
+    public byte[] getBytes(){
+        return ArrayUtils.toPrimitive(pixels.stream().flatMap(List::stream).toArray(Byte[]::new));
     }
 
     public int size(){

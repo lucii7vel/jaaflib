@@ -35,7 +35,7 @@ public class GlyphFactory{
      */
     public SymbolGlyph getFromDescription(SymbolDescription description){
         SymbolGlyph glyph = new SymbolGlyph(description);
-        ByteGlyphMapper.map(Arrays.copyOfRange(src, currentPixelPosition.get(), currentPixelPosition.get() + glyph.size()), glyph);
+        ByteGlyphMapper.map(Arrays.copyOfRange(src, currentPixelPosition.get(), currentPixelPosition.getAndAdd(glyph.size()) + glyph.size()), glyph);
         return glyph;
     }
 

@@ -17,6 +17,8 @@ class SymbolGlyphTest {
             new SymbolDescription(width.shortValue(), height.shortValue());
     private static final Random random = new Random();
 
+    private static AtomicReference<SymbolGlyph> updateTestObjContainer;
+
     @Test
     void creationTest(){
 
@@ -75,6 +77,33 @@ class SymbolGlyphTest {
 
         System.out.println(glyph);
 
+    }
+
+    @RepeatedTest(value = 100)
+    void updateTest(){
+
+        if(updateTestObjContainer == null){
+            int width = random.nextInt(15) + 5;
+            int height = random.nextInt(15) + 5;
+            updateTestObjContainer = new AtomicReference<>(new SymbolGlyph(testValue.apply(width, height)));
+        }
+
+        int width = updateTestObjContainer.get().getWidth();
+        int height = updateTestObjContainer.get().getHeight();
+
+        int x = random.nextInt(width + 5);
+        int y = random.nextInt(height + 5);
+
+        byte testValue = (byte)random.nextInt(10);
+
+        SymbolGlyph testObj = updateTestObjContainer.get();
+
+        if(x >= width || y >= height)
+            assertThrows(IndexOutOfBoundsException.class, () -> testObj.update(x, y, testValue));
+        else{
+            assertDoesNotThrow(() -> testObj.update(x, y, testValue));
+            assertEquals(testValue, testObj.getBytes()[y * testObj.getWidth() + x]);
+        }
     }
 
 }

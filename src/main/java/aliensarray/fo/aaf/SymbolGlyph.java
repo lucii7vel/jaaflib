@@ -46,7 +46,7 @@ public class SymbolGlyph {
         int dif = height - getHeight();
         if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.remove(pixels.size() - 1));
         else if(dif > 0) IntStream.range(0, dif).boxed()
-                .forEach(i -> pixels.add(0, initializedList(ArrayList::new, () -> (byte)0, getWidth())));
+                .forEach(i -> pixels.add(pixels.size(), initializedList(ArrayList::new, () -> (byte)0, getWidth())));
     }
 
     private static <T>List<T> initializedList(IntFunction<List<T>> listFactory, Supplier<T> initValue, int size){

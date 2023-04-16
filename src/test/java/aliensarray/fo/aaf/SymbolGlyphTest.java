@@ -57,6 +57,25 @@ class SymbolGlyphTest {
 
     }
 
+    @RepeatedTest(value =  25)
+    void getValueTest(){
+
+        int testHeight = random.nextInt(9) + 1;
+        int testWidth = random.nextInt(9) + 1;
+        SymbolGlyph testGlyph = new SymbolGlyph(testValue.apply(testWidth, testHeight));
+
+        for(int i = 0; i < testHeight; i++){
+            for(int j = 0; j < testWidth; j++){
+
+                byte testPixel = (byte) random.nextInt(10);
+                testGlyph.setValue(i, j, testPixel);
+                assertEquals(testPixel, testGlyph.getValue(i, j));
+
+            }
+        }
+
+    }
+
     @RepeatedTest(value = 25)
     void setValueTest(){
 

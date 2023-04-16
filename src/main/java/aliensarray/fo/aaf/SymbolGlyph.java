@@ -55,6 +55,23 @@ public class SymbolGlyph {
         return list;
     }
 
+    /**
+     * Returns pixel value at given position
+     */
+    public Byte getValue(int row, int column){
+
+        final int glyphHeight = this.getHeight();
+        final int glyphWidth = this.getWidth();
+
+        if(row < 0 || column < 0 || row >= glyphHeight || column >= glyphWidth)
+            throw new IndexOutOfBoundsException(
+                    String.format("Indexes[%d, %d] are out of bounds for [%d, %d]", row, column, glyphHeight, glyphWidth)
+            );
+
+        return pixels.get(row).get(column);
+
+    }
+
     public void setValue(int row, int column, byte value){
         if(row > getHeight() || column > getWidth()) throw new IllegalArgumentException();
         pixels.get(row).set(column, value);

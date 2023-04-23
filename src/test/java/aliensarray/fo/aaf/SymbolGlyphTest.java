@@ -1,5 +1,6 @@
 package aliensarray.fo.aaf;
 
+import aliensarray.fo.aaf.junit.GlyphRandomizer;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
@@ -16,8 +17,6 @@ class SymbolGlyphTest {
     private static final BiFunction<Integer, Integer, SymbolDescription> testValue = (width, height) ->
             new SymbolDescription(width.shortValue(), height.shortValue());
     private static final Random random = new Random();
-
-    private static AtomicReference<SymbolGlyph> updateTestObjContainer;
 
     @Test
     void creationTest(){
@@ -57,25 +56,6 @@ class SymbolGlyphTest {
 
     }
 
-    @RepeatedTest(value =  25)
-    void getValueTest(){
-
-        int testHeight = random.nextInt(9) + 1;
-        int testWidth = random.nextInt(9) + 1;
-        SymbolGlyph testGlyph = new SymbolGlyph(testValue.apply(testWidth, testHeight));
-
-        for(int i = 0; i < testHeight; i++){
-            for(int j = 0; j < testWidth; j++){
-
-                byte testPixel = (byte) random.nextInt(10);
-                testGlyph.setValue(i, j, testPixel);
-                assertEquals(testPixel, testGlyph.getValue(i, j));
-
-            }
-        }
-
-    }
-
     @RepeatedTest(value = 25)
     void setValueTest(){
 
@@ -98,31 +78,28 @@ class SymbolGlyphTest {
 
     }
 
-    @RepeatedTest(value = 100)
-    void updateTest(){
+    @RepeatedTest(15)
+    void getValueTest(){
 
-        if(updateTestObjContainer == null){
-            int width = random.nextInt(15) + 5;
-            int height = random.nextInt(15) + 5;
-            updateTestObjContainer = new AtomicReference<>(new SymbolGlyph(testValue.apply(width, height)));
+        GlyphRandomizer glyphRandomizer = new GlyphRandomizer();
+        SymbolGlyph glyph = glyphRandomizer.next();
+
+        for(int i = 0; i < glyph.getHeight(); i++){
+            for(int j = 0; j < glyph.getWidth(); j++){
+                assertEquals(glyphRandomizer.getValue(i, j), glyph.getValue(i, j));
+            }
         }
 
-        int width = updateTestObjContainer.get().getWidth();
-        int height = updateTestObjContainer.get().getHeight();
+        Random random = new Random();
 
-        int x = random.nextInt(width + 5);
-        int y = random.nextInt(height + 5);
-
-        byte testValue = (byte)random.nextInt(10);
-
-        SymbolGlyph testObj = updateTestObjContainer.get();
-
-        if(x >= width || y >= height)
-            assertThrows(IndexOutOfBoundsException.class, () -> testObj.update(x, y, testValue));
-        else{
-            assertDoesNotThrow(() -> testObj.update(x, y, testValue));
-            assertEquals(testValue, testObj.getBytes()[y * testObj.getWidth() + x]);
+        for(int i = 0; i < glyph.getHeight(); i++){
+            for(int j = 0; j < glyph.getWidth(); j++){
+                byte gen = (byte)random.nextInt(10);
+                glyph.setValue(i, j, gen);
+                assertEquals(gen, glyph.getValue(i, j));
+            }
         }
+
     }
 
 }

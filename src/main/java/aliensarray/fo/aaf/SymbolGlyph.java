@@ -85,14 +85,6 @@ public class SymbolGlyph {
         return getHeight()*getWidth();
     }
 
-    public void update(int x, int y, byte value){
-        try{
-            pixels.get(y).set(x, value);
-        }catch(IndexOutOfBoundsException e){
-            throw new IndexOutOfBoundsException(String.format("Symbol [%d, %d] is out of bounds%n", x, y));
-        }
-    }
-
     @Override
     public String toString() {
         return pixels.stream()

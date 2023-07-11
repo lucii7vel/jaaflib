@@ -58,7 +58,7 @@ public class AafFile {
     }
 
     public static byte[] getSignature(){
-        return new byte[]{65, 65, 70, 70}; //AAFF
+        return new byte[]{65, 65, 70, 70}; //AAFF(File format signature, not a spelling mistake *_*)
     }
 
     public byte[] getBytes(){

@@ -102,4 +102,15 @@ class SymbolGlyphTest {
 
     }
 
+    @RepeatedTest(200)
+    void getDescriptionTest(){
+
+        GlyphRandomizer glyphRandomizer = new GlyphRandomizer();
+        SymbolGlyph glyph = glyphRandomizer.next();
+
+        assertEquals(glyphRandomizer.getWidth(), glyph.getDescription().getWidth());
+        assertEquals(glyphRandomizer.getHeight(), glyph.getDescription().getHeight());
+
+    }
+
 }

@@ -89,6 +89,10 @@ public class SymbolGlyph {
         return getHeight()*getWidth();
     }
 
+    public SymbolDescription getDescription(){
+        return new SymbolDescription(description.getWidth(), description.getHeight());
+    }
+
     @Override
     public String toString() {
         return pixels.stream()

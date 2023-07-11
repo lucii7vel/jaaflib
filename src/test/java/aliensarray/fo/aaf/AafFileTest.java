@@ -14,18 +14,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class AafFileTest {
 
     @Test
-    void test(){
-
-        try{
-            AafFile file = AafScanner.read("/FONT1.AAF");
-            System.out.println(file);
-        }catch(IOException e){
-            e.printStackTrace();
-        }
-
-    }
-
-    @Test
     void getBytesTest(){
 
         Optional<URL> res = Optional.ofNullable(AafFileTest.class.getResource("/FONT1.AAF"));

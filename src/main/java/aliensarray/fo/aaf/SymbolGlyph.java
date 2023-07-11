@@ -14,9 +14,13 @@ import java.util.stream.IntStream;
  * @author lucii7vel
  */
 public class SymbolGlyph {
+
+    private final SymbolDescription description;
     private final List<List<Byte>> pixels;
 
     public SymbolGlyph(SymbolDescription symbolDescription) {
+
+        this.description = new SymbolDescription(symbolDescription.getWidth(), symbolDescription.getHeight());
 
         pixels = initializedList(
                 ArrayList::new,
@@ -27,23 +31,23 @@ public class SymbolGlyph {
     }
 
     public int getWidth(){
-        if(pixels.isEmpty()) return 0;
-        return pixels.get(0).size();
+        return description.getWidth();
     }
 
     public void setWidth(int width){
         int dif = width - getWidth();
+        this.description.setWidth((short)(this.description.getWidth() + dif));
         if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.forEach(row -> row.remove(row.size() - 1)));
         else if(dif > 0) IntStream.range(0, dif).boxed().forEach(i -> pixels.forEach(row -> row.add((byte)0)));
     }
 
     public int getHeight(){
-        if(pixels.isEmpty()) return 0;
-        return pixels.size();
+        return description.getHeight();
     }
 
     public void setHeight(int height){
         int dif = height - getHeight();
+        this.description.setHeight((short)(this.description.getHeight() + dif));
         if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.remove(pixels.size() - 1));
         else if(dif > 0) IntStream.range(0, dif).boxed()
                 .forEach(i -> pixels.add(pixels.size(), initializedList(ArrayList::new, () -> (byte)0, getWidth())));

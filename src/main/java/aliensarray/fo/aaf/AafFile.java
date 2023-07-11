@@ -24,12 +24,26 @@ public class AafFile {
     public static final int SYMBOL_DESCRIPTION_BLOCK_LENGTH = 8;
 
     private AafHeader header;
+
+    /**
+     * @deprecated remove direct usage of SymbolDescription inside class
+     */
+    @Deprecated(forRemoval = true)
     private List<SymbolDescription> descriptions;
     private List<SymbolGlyph> glyphs;
 
+    /**
+     * @deprecated remove direct usage of SymbolDescription inside class
+     */
+    @Deprecated(forRemoval = true)
     public AafFile(AafHeader header, List<SymbolDescription> descriptions, List<SymbolGlyph> glyphs) {
         this.header = header;
         this.descriptions = descriptions;
+        this.glyphs = glyphs;
+    }
+
+    public AafFile(AafHeader header, List<SymbolGlyph> glyphs){
+        this.header = header;
         this.glyphs = glyphs;
     }
 
@@ -41,8 +55,12 @@ public class AafFile {
         this.header = header;
     }
 
+    /**
+     * @deprecated remove direct usage of SymbolDescription inside class
+     */
+    @Deprecated(forRemoval = true)
     public List<SymbolDescription> getDescriptions() {
-        return descriptions;
+        return glyphs.stream().map(SymbolGlyph::getDescription).toList();
     }
 
     public void setDescriptions(List<SymbolDescription> descriptions) {
@@ -66,7 +84,10 @@ public class AafFile {
         byte[] result;
 
         result = ArrayUtils.addAll(new byte[0], header.getBytes());
-        result = ArrayUtils.addAll(result, SymbolDescriptionSerializer.getBytes(descriptions));
+        result = ArrayUtils.addAll(
+                result,
+                SymbolDescriptionSerializer.getBytes(glyphs.stream().map(SymbolGlyph::getDescription).toList())
+        );
         for(SymbolGlyph glyph : glyphs){
             result = ArrayUtils.addAll(result, glyph.getBytes());
         }

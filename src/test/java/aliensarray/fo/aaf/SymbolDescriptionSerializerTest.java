@@ -23,7 +23,7 @@ class SymbolDescriptionSerializerTest{
             byte[] rawFile = Files.readAllBytes(Path.of(res.get().toURI()));
 
             AafFile file = AafScanner.read("/FONT1.AAF");
-            byte[] generated = SymbolDescriptionSerializer.getBytes(file.getDescriptions());
+            byte[] generated = SymbolDescriptionSerializer.getBytes(file.getGlyphs().stream().map(SymbolGlyph::getDescription).toList());
 
             assertArrayEquals(Arrays.copyOfRange(rawFile, AafFile.HEADER_LENGTH,  AafFile.HEADER_LENGTH + AafFile.SYMBOL_DESCRIPTION_BLOCK_LENGTH*256), generated);
 

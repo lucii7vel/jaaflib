@@ -30,6 +30,18 @@ public class SymbolGlyph {
 
     }
 
+    public SymbolGlyph(SymbolGlyph symbolGlyph){
+
+        this(symbolGlyph.getDescription());
+
+        for(int i = 0; i < symbolGlyph.getDescription().getHeight(); i++){
+            for(int j = 0; j < symbolGlyph.getDescription().getWidth(); j++){
+                this.setValue(i, j, symbolGlyph.getValue(i, j));
+            }
+        }
+
+    }
+
     public int getWidth(){
         return description.getWidth();
     }

@@ -4,6 +4,7 @@ import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -110,6 +111,19 @@ public class SymbolGlyph {
         return pixels.stream()
                 .map(row -> row.stream().map(String::valueOf).collect(Collectors.joining(" ")))
                 .collect(Collectors.joining("\n"));
+    }
+
+    @Override
+    public boolean equals(Object o){
+        if(this == o) return true;
+        if(o == null || getClass() != o.getClass()) return false;
+        SymbolGlyph glyph = (SymbolGlyph) o;
+        return Objects.equals(description, glyph.description) && Objects.equals(pixels, glyph.pixels);
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(description, pixels);
     }
 
 }

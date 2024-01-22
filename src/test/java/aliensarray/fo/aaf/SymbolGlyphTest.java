@@ -7,12 +7,15 @@ import org.junit.jupiter.api.Test;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiFunction;
+import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class SymbolGlyphTest {
+
+    private static final int GENERATE_SIZE = 25;
 
     private static final BiFunction<Integer, Integer, SymbolDescription> testValue = (width, height) ->
             new SymbolDescription(width.shortValue(), height.shortValue());
@@ -53,6 +56,30 @@ class SymbolGlyphTest {
         assertEquals(newHeight, glyph.getHeight());
         assertDoesNotThrow(() -> glyph.setWidth(newWidth));
         assertEquals(newWidth, glyph.getWidth());
+
+    }
+
+    @RepeatedTest(value = 100)
+    void extendTest(){
+
+        Supplier<Integer> sizeGenerator = () -> random.nextInt(GENERATE_SIZE) - GENERATE_SIZE/2;
+        BiFunction<Integer, Integer, Integer> expectedSize = (a, b) -> Math.max(a + b, 0);
+
+        SymbolGlyph glyph = new SymbolGlyph(new SymbolDescription((short)(random.nextInt(GENERATE_SIZE) + 1), (short)(random.nextInt(GENERATE_SIZE) + 1)));
+
+        int extendWidthSize = sizeGenerator.get();
+        int originalWidth = glyph.getWidth();
+        int extendHeightSize = sizeGenerator.get();
+        int originalHeight = glyph.getHeight();
+
+        assertDoesNotThrow(() -> glyph.extendDown(extendHeightSize));
+        assertEquals(expectedSize.apply(originalHeight, extendHeightSize), glyph.getHeight());
+        assertDoesNotThrow(() -> glyph.extendUp(extendHeightSize));
+        assertEquals(expectedSize.apply(originalHeight + extendHeightSize, extendHeightSize), glyph.getHeight());
+        assertDoesNotThrow(() -> glyph.extendRight(extendWidthSize));
+        assertEquals(expectedSize.apply(originalWidth, extendWidthSize), glyph.getWidth());
+        assertDoesNotThrow(() -> glyph.extendLeft(extendWidthSize));
+        assertEquals(expectedSize.apply(originalWidth + extendWidthSize, extendWidthSize), glyph.getWidth());
 
     }
 

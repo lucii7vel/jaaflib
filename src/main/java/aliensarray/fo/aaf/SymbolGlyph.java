@@ -5,8 +5,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.IntFunction;
-import java.util.function.Supplier;
+import java.util.function.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -47,23 +46,69 @@ public class SymbolGlyph {
         return description.getWidth();
     }
 
+    private void extend(BiConsumer<SymbolDescription, Short> extendDimensionSetter,
+                        Function<SymbolDescription, Short> extendDimensionGetter,
+                        Consumer<Integer> addConsumer,
+                        Consumer<Integer> removeConsumer,
+                        int extendSize){
+        int originalSize = extendDimensionGetter.apply(description);
+        short newSize = (short)(Math.max(originalSize + extendSize, 0));
+        int addSize = newSize - originalSize;
+        extendDimensionSetter.accept(description, newSize);
+        if(addSize < 0) IntStream.range(0, addSize * -1).boxed().forEach(removeConsumer);
+        else if(addSize > 0) IntStream.range(0, addSize).boxed().forEach(addConsumer);
+    }
+
+    public void extendLeft(int extendSize){
+        extend(
+                SymbolDescription::setWidth,
+                SymbolDescription::getWidth,
+                i -> pixels.forEach(row -> row.add(0, (byte)0)),
+                i -> pixels.forEach(row -> row.remove(0)),
+                extendSize
+        );
+    }
+
+    public void extendRight(int extendSize){
+        extend(
+                SymbolDescription::setWidth,
+                SymbolDescription::getWidth,
+                i -> pixels.forEach(row -> row.add((byte)0)),
+                i -> pixels.forEach(row -> row.remove(row.size() - 1)),
+                extendSize
+        );
+    }
+
     public void setWidth(int width){
-        int dif = width - getWidth();
-        this.description.setWidth((short)(this.description.getWidth() + dif));
-        if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.forEach(row -> row.remove(row.size() - 1)));
-        else if(dif > 0) IntStream.range(0, dif).boxed().forEach(i -> pixels.forEach(row -> row.add((byte)0)));
+        extendRight(width - getWidth());
     }
 
     public int getHeight(){
         return description.getHeight();
     }
 
+    public void extendUp(int extendSize){
+        extend(
+                SymbolDescription::setHeight,
+                SymbolDescription::getHeight,
+                i -> pixels.add(0, initializedList(ArrayList::new, () -> (byte)0, getWidth())),
+                i -> pixels.remove(0),
+                extendSize
+        );
+    }
+
+    public void extendDown(int extendSize){
+        extend(
+                SymbolDescription::setHeight,
+                SymbolDescription::getHeight,
+                i -> pixels.add(pixels.size(), initializedList(ArrayList::new, () -> (byte)0, getWidth())),
+                i -> pixels.remove(pixels.size() - 1),
+                extendSize
+        );
+    }
+
     public void setHeight(int height){
-        int dif = height - getHeight();
-        this.description.setHeight((short)(this.description.getHeight() + dif));
-        if(dif < 0) IntStream.range(0, dif*(-1)).boxed().forEach(i -> pixels.remove(pixels.size() - 1));
-        else if(dif > 0) IntStream.range(0, dif).boxed()
-                .forEach(i -> pixels.add(pixels.size(), initializedList(ArrayList::new, () -> (byte)0, getWidth())));
+        extendDown(height - getHeight());
     }
 
     private static <T>List<T> initializedList(IntFunction<List<T>> listFactory, Supplier<T> initValue, int size){
